@@ -1,28 +1,46 @@
-"""Writes one donut recipe to /output/entry.txt."""
+"""Build a single donut entry and save it under /output."""
 
 from pathlib import Path
 
-RECIPE_LINES = [
-    "Brown Butter Miso Donuts (makes 12)",
-    "Ingredients: 500g bread flour, 60g sugar, 8g instant yeast, 5g salt, "
-    "2 eggs, 240ml warm milk at 40C, 60g butter, 900ml neutral oil; glaze: "
-    "80g browned butter, 25g white miso, 180g powdered sugar, 30ml milk, 1 tsp vanilla.",
-    "Method: mix flour, sugar, yeast and salt; add eggs and milk, knead 8 minutes; "
-    "knead in soft butter 4 more minutes until smooth. Rise 60 minutes at 26C until "
-    "doubled. Roll to 12mm, cut 12 rings, proof 25 minutes. Fry in oil at 175C, "
-    "75 seconds per side, until deep gold; drain 2 minutes. Whisk glaze until glossy, "
-    "dip warm donuts once, rest 10 minutes so the miso caramel sets.",
-    "The first bite is all brown butter and salt; the sweetness arrives late, "
-    "like it had to think about it.",
-]
+TITLE = "Cardamom Sugar Donuts with Brown Butter Glaze (makes 12)"
+
+PANTRY = (
+    "Dough: 480g bread flour, 55g sugar, 7g instant yeast, 6g salt, "
+    "2 tsp cardamom, 2 eggs, 230ml milk at 38C, 55g soft butter. "
+    "Fry in 1L neutral oil. Glaze: 90g butter, 170g icing sugar, "
+    "35ml milk, 1 tsp vanilla, pinch salt. Coat: 60g sugar + 1 tsp cardamom."
+)
+
+STEPS = (
+    "Method: Whisk flour, sugar, yeast, salt and cardamom. Add eggs and milk, "
+    "mix 2 minutes, knead 7 minutes, work in butter, knead 5 minutes more until "
+    "smooth. Flour hands if sticky. Rise 60 minutes at 25C until "
+    "doubled. Roll to 12mm, cut 12 rings (8cm outside, 3cm hole), proof 30 minutes "
+    "at 25C. Heat oil to 175C, fry 3 at a time for 80 seconds per side until "
+    "golden, drain 2 minutes; let oil return to 175C between batches. Brown glaze "
+    "butter 3 minutes, whisk with sugar, milk, "
+    "vanilla and salt. Dip warm donuts, toss in cardamom sugar, rest 8 minutes to set."
+)
+
+CLOSING = (
+    "I made 12, photographed 12, and served 11. Somewhere between the rack "
+    "and the table, quality control happened."
+)
 
 
-def write_recipe() -> None:
-    assert len("\n".join(RECIPE_LINES)) <= 1000
-    out = Path("/output/entry.txt")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text("\n".join(RECIPE_LINES) + "\n", encoding="utf-8")
+def compose_entry() -> str:
+    sections = [TITLE, PANTRY, STEPS, CLOSING]
+    return "\n".join(sections)
+
+
+def save_entry() -> None:
+    body = compose_entry()
+    if len(body) > 1000:
+        raise ValueError(f"entry too long: {len(body)}")
+    destination = Path("/output/entry.txt")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(body + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    write_recipe()
+    save_entry()
